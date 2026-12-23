@@ -8,6 +8,28 @@
 	<link rel="stylesheet" href="{% static 'base/index.css' %}">
 </head>
 <body>
-	<h2>Lemongrab. Task management system.</h2>
+	<div class="main">
+		<header></header>
+		<div class="container main-page">
+			<div class="title">
+				<h1>Lemongrab</h1>
+				<p>Task management system for your projects.</p>
+			</div>
+			<div class="links">
+				{% if request.user.is_authenticated %}
+					<p>Ariel Kernason, ariel_kernason12312@ariel.com</p>
+					<form action="#" method="POST">
+						{% csrf_token %}
+						<button class="btn">Log Out</button>
+					</form>
+					<a href="#" class="btn">Dashboard</a>
+					<a href="#" class="btn">My account</a>
+				{% else %}
+					<a href="#" class="btn">Log In</a>
+					<a href="#" class="btn">Sign Up</a>
+				{% endif %}
+			</div>
+		</div>
+	</div>
 </body>
 </html>
