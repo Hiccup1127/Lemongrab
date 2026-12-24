@@ -1,0 +1,17 @@
+{% extends 'base/index.html' %}
+
+
+{% block head %}<title>My public profile</title>{% endblock %}
+{% block title %}{% endblock %}
+{% block content %}
+
+<div class="profile">
+	<h3>{{user.username}}</h3>
+	<a href="{% url 'index' %}" style="color: #fc9862; padding-bottom: 30px;">go back</a>
+	<label>E-mail</label>
+	<p style="font-weight: 800;">{{user.email}}</p>
+	<label>Name</label>
+	<p style="font-weight: 800;">{{user.first_name}} {{user.last_name}}</p>
+</div>
+
+{% endblock %}

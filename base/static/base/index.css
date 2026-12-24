@@ -1,6 +1,8 @@
 :root {
 	--text: #2d1a2d;
-	--font: 'Segoe UI', sans-serif;
+	--font-headers: 'Segoe UI', sans-serif;
+	--font-default: sans-serif;
+	--font-size: 1.2rem;
 	--gap-low: 14px;
 	--gap-large: 50px;
 }
@@ -20,13 +22,14 @@
 
 h1, h2, h3, h4, h5, h6, p {
 	color: var(--text);
-	font-family: var(--font);}
+	font-family: var(--font-headers);}
 h1 {font-size: 2.6rem;}
 h2 {font-size: 2.4rem;}
 h3 {font-size: 2.1rem;}
 h4 {font-size: 1.9rem;}
-p, a {font-size: 1.4rem;}
-form {
+p, a, label {font-size: var(--font-size); font-family: var(--font-default);}
+a, .helptext ul {list-style: none; text-decoration: none; color: inherit;}
+form, form div {
 	display: flex;
 	flex-direction: column;
 	align-items: start;
@@ -65,7 +68,7 @@ input[type="checkbox"] {width: 16px;height: 16px; accent-color: #e56969;}
 
 
 .main {
-	height: 100vh;
+	min-height: 100vh;
 	background-color: #f7f7f7;
 }
 
@@ -85,6 +88,20 @@ header {
 }
 
 .links {
+	display: flex;
+	flex-direction: column;
+	align-items: start;
+	gap: var(--gap-low);
+}
+
+.errorlist {
+	list-style: none;
+	color: #f00;
+	/*font-weight: bold;*/
+	font: var(--font-size) var(--font-default);
+}
+
+.profile {
 	display: flex;
 	flex-direction: column;
 	align-items: start;
