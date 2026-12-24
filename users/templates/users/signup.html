@@ -1,0 +1,14 @@
+{% extends 'base/index.html' %}
+
+
+{% block head %}<title>Sign Up</title>{% endblock %}
+{% block content %}
+
+<form action="" method="POST">
+	{% csrf_token %}
+	<h4>Sign Up</h4>
+	{{form}}
+	<button class="btn">Sign up</button>
+</form>
+
+{% endblock %}

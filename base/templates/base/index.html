@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	{% block head %}<title>Lemongrab</title>{% endblock %}
+	{% block style %}{% endblock %}
+	<link rel="stylesheet" href="{% static 'base/index.css' %}">
+</head>
+<body>
+	<div class="main">
+		<header></header>
+		<div class="container main-page">
+			{% block title %}
+			<div class="title">
+				<a href="{% url 'index' %}"><h1>Lemongrab</h1></a>
+				<p>Task management system for your projects.</p>
+			</div>
+			{% endblock %}
+			{% block content %}
+			<div class="links">
+				{% if messages %}
+				{% for m in messages %}{{m}}{%endfor%}
+				{% endif %}
+				{% if request.user.is_authenticated %}
+					<p>{{user.username}} {{user.email}}</p>
+					<form action="{% url 'logout' %}" method="POST">
+						{% csrf_token %}
+						<button class="btn">Log Out</button>
+					</form>
+					<a href="#" class="btn">Dashboard</a>
+					<a href="{% url 'profile' user.pk %}" class="btn">My profile</a>
+				{% else %}
+					<a href="{% url 'login' %}" class="btn">Log In</a>
+					<a href="{% url 'signup' %}" class="btn">Sign Up</a>
+				{% endif %}
+			</div>
+			{% endblock %}
+		</div>
+	</div>
+</body>
+</html>
